@@ -6,9 +6,9 @@
 
 export const profileData = {
   greeting: "Hi, I'm",
-  firstName: 'Nama',
-  lastName: 'Kamu Disini',
-  fullName: 'Nama Kamu Disini',
+  firstName: 'Nur',
+  lastName: 'Zaskia',
+  fullName: 'Nur Zaskia',
   role: 'Web Developer & UI/UX Designer',
   bio: 'Sebagai mahasiswa dan pengembang teknologi, saya berfokus pada pengembangan produk digital yang tidak hanya fungsional, tetapi juga menghadirkan pengalaman pengguna yang menarik dan berdampak.',
   cvUrl: '#', // Ganti dengan path file PDF di /public/cv.pdf atau URL Google Drive
