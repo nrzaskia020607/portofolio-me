@@ -73,6 +73,7 @@ function FolderCard({ count, label, tabKey, onOpenTab, previews }) {
 
 export default function About({ onNavigatePortfolio }) {
   const [portraitHovered, setPortraitHovered] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   const folderItems = [
     {
@@ -164,52 +165,98 @@ export default function About({ onNavigatePortfolio }) {
             </div>
           </motion.div>
 
-          {/* Center column: Photocard-style portrait with crimson aura & holographic shimmer */}
+          {/* Center column: Interactive Photocard (click/tap to flip to 2nd photo) */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             className="relative mx-auto w-full max-w-[330px] lg:col-span-4"
+            style={{ perspective: 1200 }}
             onMouseEnter={() => setPortraitHovered(true)}
             onMouseLeave={() => setPortraitHovered(false)}
           >
-            <div className="relative overflow-hidden rounded-[2rem] border border-rose-200/25 bg-[#0e0810] p-2 shadow-[0_24px_80px_rgba(225,29,72,0.22)]">
-              <div className="relative overflow-hidden rounded-[1.5rem]">
-                <img
-                  src={profileData.aboutPortrait}
-                  alt={`Foto ${profileData.fullName}`}
-                  className="aspect-[3/4] w-full object-cover object-top transition duration-500"
-                  style={{
-                    transform: portraitHovered ? 'scale(1.04)' : 'scale(1)',
-                  }}
-                />
-                {/* Blood Moon crimson aura overlay */}
-                <motion.div
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{ opacity: portraitHovered ? 0.5 : 0.1 }}
-                  transition={{ duration: 0.35 }}
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(225,29,72,0.8),transparent_62%)] mix-blend-screen"
-                />
-                {/* Holographic photocard sheen */}
+            <button
+              type="button"
+              onClick={() => setIsFlipped((prev) => !prev)}
+              aria-label="Klik untuk ganti foto"
+              className="group block w-full cursor-pointer text-left focus:outline-none"
+            >
+              <motion.div
+                animate={{ rotateY: isFlipped ? 180 : 0 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative aspect-[3/4] w-full"
+              >
+                {/* FRONT SIDE: Photo 1 */}
                 <div
-                  className={`photocard-shimmer pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                    portraitHovered ? 'opacity-65' : 'opacity-0'
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#08070d] via-[#08070d]/45 to-transparent" />
-              </div>
-              <div className="flex items-center justify-between px-3 pb-1.5 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-rose-200/80">
-                <span className="inline-flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-rose-400" />
-                  Engene Edition
-                </span>
-                <span>No. 01</span>
-              </div>
-            </div>
+                  style={{ backfaceVisibility: 'hidden' }}
+                  className="absolute inset-0 flex flex-col overflow-hidden rounded-[2rem] border border-rose-200/25 bg-[#0e0810] p-2 shadow-[0_24px_80px_rgba(225,29,72,0.22)] transition group-hover:border-rose-400/50"
+                >
+                  <div className="relative flex-1 overflow-hidden rounded-[1.5rem]">
+                    <img
+                      src={profileData.aboutPortrait}
+                      alt={`Foto ${profileData.fullName}`}
+                      className="h-full w-full object-cover object-top transition duration-500"
+                      style={{
+                        transform: portraitHovered ? 'scale(1.04)' : 'scale(1)',
+                      }}
+                    />
+                    <motion.div
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{ opacity: portraitHovered ? 0.42 : 0.08 }}
+                      transition={{ duration: 0.35 }}
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(225,29,72,0.75),transparent_62%)] mix-blend-screen"
+                    />
+                    <div
+                      className={`photocard-shimmer pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                        portraitHovered ? 'opacity-60' : 'opacity-0'
+                      }`}
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08070d] via-[#08070d]/40 to-transparent" />
+                  </div>
+                  <div className="flex items-center justify-between px-3 pb-1.5 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-rose-200/80">
+                    <span className="inline-flex items-center gap-1">
+                      <Sparkles className="h-3 w-3 text-rose-400" />
+                      Engene Edition
+                    </span>
+                    <span>No. 01 · Tap</span>
+                  </div>
+                </div>
+
+                {/* BACK SIDE: Photo 2 */}
+                <div
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)',
+                  }}
+                  className="absolute inset-0 flex flex-col overflow-hidden rounded-[2rem] border border-rose-400/45 bg-[#12060d] p-2 shadow-[0_24px_80px_rgba(225,29,72,0.38)]"
+                >
+                  <div className="relative flex-1 overflow-hidden rounded-[1.5rem]">
+                    <img
+                      src={profileData.aboutPortraitAlt}
+                      alt="Foto kedua"
+                      className="h-full w-full object-cover object-top transition duration-500"
+                      style={{
+                        transform: portraitHovered ? 'scale(1.04)' : 'scale(1)',
+                      }}
+                    />
+                    <div className="photocard-shimmer pointer-events-none absolute inset-0 opacity-30" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08070d] via-[#08070d]/40 to-transparent" />
+                  </div>
+                  <div className="flex items-center justify-between px-3 pb-1.5 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-rose-200/90">
+                    <span className="inline-flex items-center gap-1">
+                      <Sparkles className="h-3 w-3 text-rose-400" />
+                      Dark Blood
+                    </span>
+                    <span>No. 02 · Tap</span>
+                  </div>
+                </div>
+              </motion.div>
+            </button>
             {/* Decorative floating status badge */}
-            <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-rose-300/25 bg-[#130a12]/95 px-4 py-1.5 text-xs font-medium text-rose-200 shadow-lg backdrop-blur-md">
+            <div className="pointer-events-none absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-rose-300/25 bg-[#130a12]/95 px-4 py-1.5 text-xs font-medium text-rose-200 shadow-lg backdrop-blur-md">
               {profileData.role}
             </div>
           </motion.div>

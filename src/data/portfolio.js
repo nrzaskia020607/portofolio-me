@@ -18,8 +18,9 @@ export const profileData = {
     '/images/hero-slide-1.jpg',
     '/images/hero-slide-2.jpg',
   ],
-  aboutPortrait: '/images/profile-about.jpg',
-  contactPortrait: '/images/profile-about.jpg',
+  aboutPortrait: '/images/about-photo-1.jpg',
+  aboutPortraitAlt: '/images/about-photo-2.jpg',
+  contactPortrait: '/images/about-photo-1.jpg',
   heroTitleTop: 'WELCOME TO MY',
   heroTitleBottom: 'PORTFOLIO',
   socials: [
