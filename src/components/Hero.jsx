@@ -6,7 +6,7 @@ import { profileData } from '../data/portfolio';
 export default function Hero({ onScrollNext }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [hasUserToggled, setHasUserToggled] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -43,11 +43,12 @@ export default function Hero({ onScrollNext }) {
 
     tryAutoplay();
 
-    // Auto-unmute on the visitor's first click/tap if they haven't manually toggled
+    // Auto-unmute on the visitor's very first interaction anywhere on the page
     const unlockAudio = async () => {
       if (hasUserToggled || !videoRef.current) return;
       try {
         videoRef.current.muted = false;
+        videoRef.current.volume = 1;
         await videoRef.current.play();
         setIsMuted(false);
       } catch {
@@ -55,9 +56,10 @@ export default function Hero({ onScrollNext }) {
       }
     };
 
-    window.addEventListener('pointerdown', unlockAudio, { once: true });
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'];
+    events.forEach((evt) => window.addEventListener(evt, unlockAudio, { once: true, passive: true }));
     return () => {
-      window.removeEventListener('pointerdown', unlockAudio);
+      events.forEach((evt) => window.removeEventListener(evt, unlockAudio));
     };
   }, [hasUserToggled]);
 
