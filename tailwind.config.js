@@ -9,18 +9,19 @@ export default {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Cinzel"', 'Georgia', 'serif'],
       },
       colors: {
         accent: {
-          DEFAULT: '#3b82f6',
-          dark: '#2563eb',
-          light: '#60a5fa',
+          DEFAULT: '#e11d48',
+          dark: '#be123c',
+          light: '#fb7185',
         },
-        navy: {
-          950: '#050811',
-          900: '#080e1c',
-          850: '#0d1526',
-          800: '#131d33',
+        obsidian: {
+          950: '#050508',
+          900: '#090910',
+          850: '#100d18',
+          800: '#181322',
         },
       },
     },

@@ -133,7 +133,7 @@ export default function Portfolio({ activeTab, setActiveTab }) {
                     <motion.span
                       layoutId="portfolio-tab-pill"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 shadow-[0_10px_28px_rgba(59,130,246,0.38)]"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-red-600 shadow-[0_10px_28px_rgba(225,29,72,0.38)]"
                     />
                   )}
                   <Icon className="relative z-10 h-5 w-5" />
@@ -158,7 +158,7 @@ export default function Portfolio({ activeTab, setActiveTab }) {
               {projectsData.map((project) => (
                 <article
                   key={project.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_45px_rgba(59,130,246,0.12)]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-[0_8px_30px_rgba(136,19,55,0.06)] transition duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-[0_18px_45px_rgba(225,29,72,0.14)]"
                 >
                   <ProjectMockup project={project} />
                   <div className="flex flex-1 flex-col p-6">
@@ -182,7 +182,7 @@ export default function Portfolio({ activeTab, setActiveTab }) {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(59,130,246,0.32)] transition hover:shadow-[0_10px_24px_rgba(59,130,246,0.45)]"
+                        className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-rose-700 to-rose-500 px-5 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(225,29,72,0.32)] transition hover:shadow-[0_10px_24px_rgba(225,29,72,0.45)]"
                       >
                         <span>Details</span>
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export default function Portfolio({ activeTab, setActiveTab }) {
                 >
                   <CertificateVisual item={cert} />
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-slate-950/35 opacity-0 backdrop-blur-[2px] transition duration-300 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg">
                       <Eye className="h-4 w-4" />
                       View Certificate
                     </span>
@@ -238,7 +238,7 @@ export default function Portfolio({ activeTab, setActiveTab }) {
                 >
                   <CertificateVisual item={award} isAward />
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-slate-950/35 opacity-0 backdrop-blur-[2px] transition duration-300 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg">
                       <Eye className="h-4 w-4" />
                       View Certificate
                     </span>
@@ -252,9 +252,9 @@ export default function Portfolio({ activeTab, setActiveTab }) {
         {/* Polaroid Photo Gallery Stack */}
         <div className="mt-28">
           <div className="mb-10 flex items-center justify-center gap-2 text-center">
-            <Sparkles className="h-5 w-5 text-blue-600" />
+            <Sparkles className="h-5 w-5 text-rose-600" />
             <h3 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-              Moments & Documentation
+              Photocard &amp; Memories
             </h3>
           </div>
 

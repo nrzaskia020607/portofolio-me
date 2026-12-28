@@ -10,22 +10,41 @@
 
   body {
     overflow-x: hidden;
-    background-color: #050811;
+    background-color: #050508;
   }
 }
 
-/* Subtle topographic contour lines for dark sections */
+/* ENHYPEN-inspired obsidian contour & subtle crimson starlight pattern */
 .topo-dark {
-  background-color: #070c17;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.1'%3E%3Cpath d='M-40 120 C 80 40, 200 200, 320 110 C 440 20, 520 160, 640 90'/%3E%3Cpath d='M-40 165 C 90 85, 195 245, 330 155 C 455 70, 515 210, 640 140'/%3E%3Cpath d='M-40 215 C 100 140, 210 290, 345 205 C 470 125, 520 265, 640 195'/%3E%3Cpath d='M-40 270 C 110 200, 225 340, 355 260 C 480 185, 525 320, 640 250'/%3E%3Cpath d='M-40 330 C 120 265, 240 395, 370 320 C 490 250, 535 375, 640 315'/%3E%3Cpath d='M-40 395 C 120 335, 245 450, 380 380 C 500 315, 545 435, 640 375'/%3E%3Cpath d='M-40 465 C 115 410, 240 520, 390 450 C 510 390, 550 500, 640 445'/%3E%3Cpath d='M-40 535 C 110 485, 245 585, 395 520 C 515 465, 555 565, 640 515'/%3E%3Cpath d='M120 120 C 180 60, 280 75, 270 150 C 260 225, 160 245, 110 190 C 80 155, 90 145, 120 120 Z'/%3E%3Cpath d='M145 140 C 185 95, 245 108, 240 155 C 235 200, 175 215, 140 175 C 122 155, 130 155, 145 140 Z'/%3E%3Cpath d='M400 360 C 460 300, 540 320, 535 395 C 530 465, 445 480, 395 430 C 370 405, 375 385, 400 360 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 620px 620px;
+  background-color: #08070d;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(225, 29, 72, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 72%, rgba(159, 18, 57, 0.12), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23f43f5e' stroke-opacity='0.06' stroke-width='1.05'%3E%3Cpath d='M-40 120 C 80 40, 200 200, 320 110 C 440 20, 520 160, 640 90'/%3E%3Cpath d='M-40 165 C 90 85, 195 245, 330 155 C 455 70, 515 210, 640 140'/%3E%3Cpath d='M-40 215 C 100 140, 210 290, 345 205 C 470 125, 520 265, 640 195'/%3E%3Cpath d='M-40 270 C 110 200, 225 340, 355 260 C 480 185, 525 320, 640 250'/%3E%3Cpath d='M-40 330 C 120 265, 240 395, 370 320 C 490 250, 535 375, 640 315'/%3E%3Cpath d='M-40 395 C 120 335, 245 450, 380 380 C 500 315, 545 435, 640 375'/%3E%3Cpath d='M-40 465 C 115 410, 240 520, 390 450 C 510 390, 550 500, 640 445'/%3E%3Cpath d='M-40 535 C 110 485, 245 585, 395 520 C 515 465, 555 565, 640 515'/%3E%3Cpath d='M120 120 C 180 60, 280 75, 270 150 C 260 225, 160 245, 110 190 C 80 155, 90 145, 120 120 Z'/%3E%3Cpath d='M400 360 C 460 300, 540 320, 535 395 C 530 465, 445 480, 395 430 C 370 405, 375 385, 400 360 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 620px 620px;
 }
 
-/* Subtle topographic contour lines for light sections */
+/* Pearl/Silver photobook section for Portfolio & Contact */
 .topo-light {
-  background-color: #f4f6fa;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%230f172a' stroke-opacity='0.055' stroke-width='1.1'%3E%3Cpath d='M-40 120 C 80 40, 200 200, 320 110 C 440 20, 520 160, 640 90'/%3E%3Cpath d='M-40 165 C 90 85, 195 245, 330 155 C 455 70, 515 210, 640 140'/%3E%3Cpath d='M-40 215 C 100 140, 210 290, 345 205 C 470 125, 520 265, 640 195'/%3E%3Cpath d='M-40 270 C 110 200, 225 340, 355 260 C 480 185, 525 320, 640 250'/%3E%3Cpath d='M-40 330 C 120 265, 240 395, 370 320 C 490 250, 535 375, 640 315'/%3E%3Cpath d='M-40 395 C 120 335, 245 450, 380 380 C 500 315, 545 435, 640 375'/%3E%3Cpath d='M-40 465 C 115 410, 240 520, 390 450 C 510 390, 550 500, 640 445'/%3E%3Cpath d='M-40 535 C 110 485, 245 585, 395 520 C 515 465, 555 565, 640 515'/%3E%3Cpath d='M120 120 C 180 60, 280 75, 270 150 C 260 225, 160 245, 110 190 C 80 155, 90 145, 120 120 Z'/%3E%3Cpath d='M145 140 C 185 95, 245 108, 240 155 C 235 200, 175 215, 140 175 C 122 155, 130 155, 145 140 Z'/%3E%3Cpath d='M400 360 C 460 300, 540 320, 535 395 C 530 465, 445 480, 395 430 C 370 405, 375 385, 400 360 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 620px 620px;
+  background-color: #f7f4f6;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(225, 29, 72, 0.06), transparent 34%),
+    radial-gradient(circle at 88% 85%, rgba(136, 19, 55, 0.05), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23881337' stroke-opacity='0.055' stroke-width='1.05'%3E%3Cpath d='M-40 120 C 80 40, 200 200, 320 110 C 440 20, 520 160, 640 90'/%3E%3Cpath d='M-40 165 C 90 85, 195 245, 330 155 C 455 70, 515 210, 640 140'/%3E%3Cpath d='M-40 215 C 100 140, 210 290, 345 205 C 470 125, 520 265, 640 195'/%3E%3Cpath d='M-40 270 C 110 200, 225 340, 355 260 C 480 185, 525 320, 640 250'/%3E%3Cpath d='M-40 330 C 120 265, 240 395, 370 320 C 490 250, 535 375, 640 315'/%3E%3Cpath d='M-40 395 C 120 335, 245 450, 380 380 C 500 315, 545 435, 640 375'/%3E%3Cpath d='M-40 465 C 115 410, 240 520, 390 450 C 510 390, 550 500, 640 445'/%3E%3Cpath d='M-40 535 C 110 485, 245 585, 395 520 C 515 465, 555 565, 640 515'/%3E%3Cpath d='M120 120 C 180 60, 280 75, 270 150 C 260 225, 160 245, 110 190 C 80 155, 90 145, 120 120 Z'/%3E%3Cpath d='M400 360 C 460 300, 540 320, 535 395 C 530 465, 445 480, 395 430 C 370 405, 375 385, 400 360 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 620px 620px;
+}
+
+/* Subtle holographic shimmer for K-pop photocard hover */
+.photocard-shimmer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 38%,
+    rgba(251, 113, 133, 0.25) 50%,
+    rgba(226, 232, 240, 0.22) 62%,
+    transparent 80%
+  );
+  background-size: 220% 220%;
 }
 
 /* Custom subtle scrollbar */
@@ -33,14 +52,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: #0a0810;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #4c1d30;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #9f1239;
 }
 
 .comments-scroll::-webkit-scrollbar {
@@ -50,6 +69,6 @@
   background: transparent;
 }
 .comments-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #e2cfd6;
   border-radius: 9999px;
 }

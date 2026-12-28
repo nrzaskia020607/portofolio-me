@@ -12,7 +12,7 @@ export const profileData = {
   role: 'Web Developer & UI/UX Designer',
   bio: 'Sebagai mahasiswa dan pengembang teknologi, saya berfokus pada pengembangan produk digital yang tidak hanya fungsional, tetapi juga menghadirkan pengalaman pengguna yang menarik dan berdampak.',
   cvUrl: '#', // Ganti dengan path file PDF di /public/cv.pdf atau URL Google Drive
-  heroImage: '/images/hero-mountain.jpg',
+  heroImage: '/images/hero-enhypen.jpg',
   aboutPortrait: '/images/profile-about.jpg',
   contactPortrait: '/images/profile-about.jpg',
   heroTitleTop: 'WELCOME TO MY',
@@ -54,7 +54,7 @@ export const educationData = [
     type: 'Undergraduate',
     period: '2024 - Present',
     badge: 'UNIV',
-    color: 'from-blue-500 to-cyan-400',
+    color: 'from-rose-600 to-red-800',
   },
   {
     id: 2,
@@ -64,7 +64,7 @@ export const educationData = [
     type: 'Alumni',
     period: '2021 - 2024',
     badge: 'SMK',
-    color: 'from-indigo-500 to-blue-500',
+    color: 'from-zinc-700 to-rose-700',
   },
 ];
 
@@ -77,7 +77,7 @@ export const experienceData = [
     type: 'Ambassador',
     period: '2026 - Present',
     badge: 'G',
-    color: 'from-emerald-400 to-blue-500',
+    color: 'from-rose-700 to-purple-800',
   },
   {
     id: 2,
@@ -87,7 +87,7 @@ export const experienceData = [
     type: 'Community',
     period: '2025 - 2026',
     badge: 'DC',
-    color: 'from-amber-400 to-orange-500',
+    color: 'from-red-700 to-rose-500',
   },
   {
     id: 3,
@@ -97,7 +97,7 @@ export const experienceData = [
     type: 'Committee',
     period: '2025',
     badge: 'TX',
-    color: 'from-sky-400 to-indigo-500',
+    color: 'from-slate-800 to-rose-700',
   },
   {
     id: 4,
@@ -107,7 +107,7 @@ export const experienceData = [
     type: 'Academic',
     period: '2024 - 2025',
     badge: 'TA',
-    color: 'from-blue-600 to-cyan-500',
+    color: 'from-rose-800 to-zinc-800',
   },
   {
     id: 5,
@@ -117,7 +117,7 @@ export const experienceData = [
     type: 'Internship',
     period: '2023',
     badge: 'PT',
-    color: 'from-violet-500 to-fuchsia-500',
+    color: 'from-purple-800 to-rose-600',
   },
 ];
 

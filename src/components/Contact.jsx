@@ -126,7 +126,7 @@ export default function Contact() {
                     Ada yang mau didiskusikan? Kirim pesan lewat form di bawah.
                   </p>
                 </div>
-                <Share2 className="h-5 w-5 text-blue-600" />
+                <Share2 className="h-5 w-5 text-rose-600" />
               </div>
 
               <form onSubmit={handleContactSubmit} className="mt-6 space-y-4">
@@ -168,7 +168,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(59,130,246,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(59,130,246,0.48)]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-red-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(225,29,72,0.5)]"
                 >
                   <Send className="h-4 w-4" />
                   <span>Kirim Pesan</span>
@@ -232,7 +232,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <div className="flex h-full flex-col rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_12px_40px_rgba(15,23,42,0.06)] backdrop-blur sm:p-8">
               <div className="flex items-center gap-2.5">
-                <MessageSquare className="h-5 w-5 text-blue-600" />
+                <MessageSquare className="h-5 w-5 text-rose-600" />
                 <h3 className="font-display text-2xl font-bold text-slate-900">Tulis Komentar</h3>
               </div>
 
@@ -280,7 +280,7 @@ export default function Contact() {
                     />
                     <label
                       htmlFor="comment-avatar-upload"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-50 px-5 py-2 text-xs font-semibold text-blue-600 transition hover:bg-blue-100"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-rose-50 px-5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-100"
                     >
                       <Upload className="h-3.5 w-3.5" />
                       <span>{commentAvatar ? 'Ganti Foto' : 'Choose Profile Photo'}</span>
@@ -291,7 +291,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(59,130,246,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(59,130,246,0.48)]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-red-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(225,29,72,0.5)]"
                 >
                   <Send className="h-4 w-4" />
                   <span>Kirim Komentar</span>
@@ -301,10 +301,10 @@ export default function Contact() {
               {/* Comments List */}
               <div className="mt-10 border-t border-slate-100 pt-6">
                 <div className="mb-4 flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-blue-600" />
+                  <MessageSquare className="h-4 w-4 text-rose-600" />
                   <h4 className="font-display text-lg font-bold text-slate-900">
                     Komentar{' '}
-                    <span className="text-blue-600">({comments.length})</span>
+                    <span className="text-rose-600">({comments.length})</span>
                   </h4>
                 </div>
 
@@ -321,7 +321,7 @@ export default function Contact() {
                           className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
                         />
                       ) : (
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold uppercase text-blue-700">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-xs font-bold uppercase text-rose-700">
                           {item.name.slice(0, 1)}
                         </div>
                       )}
