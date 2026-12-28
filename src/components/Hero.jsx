@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { profileData } from '../data/portfolio';
 
 export default function Hero({ onScrollNext }) {
@@ -111,10 +111,6 @@ export default function Hero({ onScrollNext }) {
           style={{ y: textY, opacity: textOpacity, scale: textScale }}
           className="pointer-events-none absolute inset-x-0 top-[21%] z-10 flex flex-col items-center px-4 text-center will-change-transform sm:top-[22%]"
         >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-rose-300/30 bg-[#12060d]/55 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-rose-200 backdrop-blur-md">
-            <Sparkles className="h-3 w-3 text-rose-400" />
-            <span>Dark Blood · Portfolio Edition</span>
-          </div>
           <span className="font-display text-4xl font-extrabold uppercase tracking-[0.06em] text-white drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)] sm:text-6xl md:text-7xl lg:text-8xl">
             {profileData.heroTitleTop}
           </span>
