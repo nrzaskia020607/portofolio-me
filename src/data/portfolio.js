@@ -10,7 +10,7 @@ export const profileData = {
   lastName: 'Zaskia',
   fullName: 'Nur Zaskia',
   role: 'Web Developer & UI/UX Designer',
-  bio: 'Sebagai mahasiswa dan pengembang teknologi, saya berfokus pada pengembangan produk digital yang tidak hanya fungsional, tetapi juga menghadirkan pengalaman pengguna yang menarik dan berdampak.',
+  bio: 'Sebagai mahasiswa Universitas Dipa Makassar yang aktif di UKM Dipanegara Computer Club (DCC), saat ini saya fokus mengeksplorasi teknologi dan menciptakan berbagai karya kreatif seputar IT yang bermanfaat dan berdampak.',
   cvUrl: '#', // Ganti dengan path file PDF di /public/cv.pdf atau URL Google Drive
   heroImage: '/images/hero-enhypen.jpg',
   aboutPortrait: '/images/profile-about.jpg',
@@ -48,12 +48,12 @@ export const profileData = {
 export const educationData = [
   {
     id: 1,
-    school: 'Universitas Impian Kamu',
+    school: 'Universitas Dipa Makassar',
     degree: 'Information Technology / Computer Science',
-    subtitle: 'Fakultas Ilmu Komputer',
+    subtitle: 'Mahasiswa',
     type: 'Undergraduate',
     period: '2024 - Present',
-    badge: 'UNIV',
+    badge: 'UDM',
     color: 'from-rose-600 to-red-800',
   },
   {
@@ -71,12 +71,12 @@ export const educationData = [
 export const experienceData = [
   {
     id: 1,
-    company: 'Komunitas / Program Nasional',
-    role: 'Student Ambassador',
-    location: 'Indonesia',
-    type: 'Ambassador',
-    period: '2026 - Present',
-    badge: 'G',
+    company: 'UKM Dipanegara Computer Club (DCC)',
+    role: 'Anggota Aktif',
+    location: 'Universitas Dipa Makassar',
+    type: 'Organisasi',
+    period: '2025 - Present',
+    badge: 'DCC',
     color: 'from-rose-700 to-purple-800',
   },
   {
