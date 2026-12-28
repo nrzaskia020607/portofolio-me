@@ -160,22 +160,24 @@ export default function Hero({ onScrollNext }) {
         </button>
 
         {/* Scroll down button */}
-        <motion.button
-          type="button"
-          onClick={onScrollNext}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-rose-300/30 bg-[#12060d]/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-rose-100 backdrop-blur-md transition hover:border-rose-400 hover:bg-rose-600/35"
-        >
-          <span>Scroll Down</span>
-          <motion.span
-            animate={{ y: [0, 4, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex justify-center">
+          <motion.button
+            type="button"
+            onClick={onScrollNext}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="pointer-events-auto flex items-center gap-2 rounded-full border border-rose-300/30 bg-[#12060d]/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-rose-100 backdrop-blur-md transition hover:border-rose-400 hover:bg-rose-600/35"
           >
-            <ChevronDown className="h-4 w-4" />
-          </motion.span>
-        </motion.button>
+            <span>Scroll Down</span>
+            <motion.span
+              animate={{ y: [0, 4, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ChevronDown className="h-4 w-4" />
+            </motion.span>
+          </motion.button>
+        </div>
       </div>
     </section>
   );
