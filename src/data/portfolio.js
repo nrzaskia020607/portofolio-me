@@ -12,6 +12,7 @@ export const profileData = {
   role: 'Web Developer & UI/UX Designer',
   bio: 'Sebagai mahasiswa Universitas Dipa Makassar yang aktif di UKM Dipanegara Computer Club (DCC), saat ini saya fokus mengeksplorasi teknologi dan menciptakan berbagai karya kreatif seputar IT yang bermanfaat dan berdampak.',
   cvUrl: '#', // Ganti dengan path file PDF di /public/cv.pdf atau URL Google Drive
+  heroVideo: '/videos/hero-bg.mp4',
   heroImage: '/images/hero-slide-1.jpg',
   heroImages: [
     '/images/hero-slide-1.jpg',

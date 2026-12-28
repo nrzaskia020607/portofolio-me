@@ -1,33 +1,82 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ChevronDown, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { profileData } from '../data/portfolio';
 
 export default function Hero({ onScrollNext }) {
   const containerRef = useRef(null);
-  const slides = profileData.heroImages?.length
-    ? profileData.heroImages
-    : [profileData.heroImage];
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    if (slides.length <= 1) return undefined;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [hasUserToggled, setHasUserToggled] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
 
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
   const textY = useTransform(scrollYProgress, [0, 0.55, 1], ['42%', '-6%', '-20%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0.28, 1, 1, 0]);
   const textScale = useTransform(scrollYProgress, [0, 0.6], [0.92, 1.03]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    // Try unmuted autoplay first; fallback to muted autoplay if blocked by browser
+    const tryAutoplay = async () => {
+      try {
+        video.muted = false;
+        await video.play();
+        setIsMuted(false);
+      } catch {
+        video.muted = true;
+        setIsMuted(true);
+        try {
+          await video.play();
+        } catch {
+          // ignore if even muted play fails
+        }
+      }
+    };
+
+    tryAutoplay();
+
+    // Auto-unmute on the visitor's first click/tap if they haven't manually toggled
+    const unlockAudio = async () => {
+      if (hasUserToggled || !videoRef.current) return;
+      try {
+        videoRef.current.muted = false;
+        await videoRef.current.play();
+        setIsMuted(false);
+      } catch {
+        // still blocked
+      }
+    };
+
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+    };
+  }, [hasUserToggled]);
+
+  const toggleSound = async (e) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    setHasUserToggled(true);
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted) {
+      try {
+        await video.play();
+      } catch {
+        // ignore play rejection
+      }
+    }
+  };
 
   return (
     <section
@@ -36,29 +85,25 @@ export default function Hero({ onScrollNext }) {
       className="relative h-[135vh] w-full overflow-x-clip bg-[#050508]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Background Slideshow with smooth crossfade & gentle zoom */}
+        {/* Background Video */}
         <motion.div
           style={{ scale: bgScale, y: bgY }}
           className="absolute inset-0 will-change-transform"
         >
-          <AnimatePresence mode="sync">
-            <motion.img
-              key={slides[activeSlide]}
-              src={slides[activeSlide]}
-              alt={`Background slide ${activeSlide + 1}`}
-              initial={{ opacity: 0, scale: 1.07 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 1.15, ease: 'easeInOut' },
-                scale: { duration: 5.5, ease: 'easeOut' },
-              }}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </AnimatePresence>
+          <video
+            ref={videoRef}
+            src={profileData.heroVideo}
+            poster={profileData.heroImage}
+            autoPlay
+            loop
+            playsInline
+            muted={isMuted}
+            preload="auto"
+            className="h-full w-full object-cover object-center"
+          />
 
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08040c]/55 via-rose-950/18 to-[#08070d]" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_22%,rgba(5,5,8,0.65)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_22%,rgba(5,5,8,0.62)_100%)]" />
         </motion.div>
 
         {/* Big scroll-revealed Hero Title */}
@@ -81,24 +126,42 @@ export default function Hero({ onScrollNext }) {
         {/* Subtle foreground mist seam */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[#08070d] via-[#08070d]/80 to-transparent" />
 
-        {/* Slide switcher dots */}
-        {slides.length > 1 && (
-          <div className="absolute bottom-20 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2">
-            {slides.map((src, idx) => (
-              <button
-                key={src}
-                type="button"
-                aria-label={`Tampilkan foto ${idx + 1}`}
-                onClick={() => setActiveSlide(idx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === activeSlide
-                    ? 'w-7 bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.8)]'
-                    : 'w-2 bg-white/45 hover:bg-white/80'
-                }`}
-              />
-            ))}
-          </div>
-        )}
+        {/* Sound Toggle Button */}
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={isMuted ? 'Nyalakan suara' : 'Matikan suara'}
+          className="absolute bottom-8 right-6 z-30 flex items-center gap-2 rounded-full border border-rose-300/35 bg-[#12060d]/70 px-4 py-2.5 text-xs font-semibold text-rose-100 backdrop-blur-md transition hover:border-rose-400 hover:bg-rose-600/40 sm:right-8"
+        >
+          {isMuted ? (
+            <>
+              <VolumeX className="h-4 w-4 text-rose-300" />
+              <span className="hidden sm:inline">Play Sound</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="h-4 w-4 text-rose-400" />
+              <span className="hidden sm:inline">Sound On</span>
+              <span className="flex items-end gap-0.5 h-3" aria-hidden="true">
+                <motion.span
+                  animate={{ height: ['30%', '100%', '40%'] }}
+                  transition={{ duration: 0.7, repeat: Infinity }}
+                  className="w-0.5 rounded-full bg-rose-400"
+                />
+                <motion.span
+                  animate={{ height: ['80%', '30%', '100%'] }}
+                  transition={{ duration: 0.6, repeat: Infinity, delay: 0.1 }}
+                  className="w-0.5 rounded-full bg-rose-300"
+                />
+                <motion.span
+                  animate={{ height: ['40%', '90%', '30%'] }}
+                  transition={{ duration: 0.8, repeat: Infinity, delay: 0.2 }}
+                  className="w-0.5 rounded-full bg-rose-400"
+                />
+              </span>
+            </>
+          )}
+        </button>
 
         {/* Scroll down button */}
         <motion.button
